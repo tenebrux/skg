@@ -34,3 +34,19 @@ This project follows semantic versioning for packages and explicit
   by the V1 Zig compiler.
 - Removed the committed editor `node_modules` tree and its host-specific binary;
   locked clean installs now reproduce all editor build dependencies.
+- Raised the Go minimum to 1.26.11. Go rooted resolution uses `os.Root`, and
+  1.26.11 includes the fix for GO-2026-6604 (CVE-2026-56857).
+- Added `mise run v1:parity` to the release gate. It builds every
+  implementation registered under `tools/parity/` and fails while any
+  `conformance.json` is unregistered. Go, Zig and Rust must return identical
+  parse, resolution and native results on a generated corpus.
+- Aligned the implementations where parity found differences:
+  - Rust accepts a comment between any two tokens.
+  - Zig drops the CRLF carriage return from comment text and reports a
+    directory import as `IMPORT_NOT_FOUND`.
+  - Go resolves `..` after a symlinked directory through the file system, and
+    an end-of-input diagnostic after a final comment points past the comment.
+  - Rust reports serde `invalid_type` and `invalid_length` as `type_mismatch`.
+- Rust decodes a unit enum variant only from its string tag, which follows
+  Serde's externally tagged convention. `mode { Local {} }` is now
+  `type_mismatch`.
