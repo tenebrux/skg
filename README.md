@@ -160,7 +160,7 @@ zig build       # build the module
 zig build test  # run parser tests against testdata/
 ```
 
-### Go (1.26+)
+### Go (1.26.11+)
 
 ```sh
 cd go

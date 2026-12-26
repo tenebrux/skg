@@ -33,8 +33,8 @@ jobs:
           path: dist/*.vsix
           if-no-files-found: error
 
-  # go.mod names 1.26 as the minimum. The release gate runs that exact line;
-  # this small adjunct catches problems on the current supported Go release.
+  # go.mod sets Go 1.26.11 as the minimum, and the release gate runs that
+  # patch. This job tests the current stable release.
   go-current:
     name: Go 1.27 compatibility
     runs-on: ubuntu-latest
@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: "1.27.1"
+          go-version: "1.27.5"
           cache: false
       - run: go test ./...
       - name: Go consumer project
